@@ -1,0 +1,22 @@
+{
+  "model_name": "XGBoost-Synthetic-PortTurnaround-v1",
+  "is_synthetic": true,
+  "dataset_samples": 1800,
+  "validation_split": 0.2,
+  "mae_hours": 1.599,
+  "rmse_hours": 2.55,
+  "r2_score": 0.9546,
+  "feature_importances": {
+    "cargo_handling_hours": 0.231,
+    "vessel_dwt_k": 0.0045,
+    "vessel_draught_m": 0.0034,
+    "wave_height_m": 0.0129,
+    "wind_speed_knots": 0.0035,
+    "port_congestion_ratio": 0.0074,
+    "reported_delay_hours": 0.0146,
+    "maintenance_flag": 0.2074,
+    "restriction_flag": 0.154,
+    "historical_avg_turnaround_h": 0.3614
+  },
+  "disclaimer": "Model trained and validated on synthetic demonstration data. Metrics do not represent actual historical port performance."
+}

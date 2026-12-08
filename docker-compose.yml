@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: port_pulse
+      POSTGRES_USER: port_pulse
+      POSTGRES_PASSWORD: port_pulse_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - ./backend/db/init_postgis.sql:/docker-entrypoint-initdb.d/init_postgis.sql
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://port_pulse:port_pulse_secure_password@postgis:5432/port_pulse
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgis
+
+volumes:
+  postgis_data:
