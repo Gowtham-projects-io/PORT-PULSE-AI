@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: port-pulse-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT_PULSE_SECRET_KEY
+        generateValue: true

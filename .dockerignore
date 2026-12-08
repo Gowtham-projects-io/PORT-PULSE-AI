@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+*.db
+*.sqlite*
+.env
+.env.*
+frontend/node_modules
+frontend/dist
+PORT_PULSE_Project_Documentation.pdf

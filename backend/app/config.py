@@ -36,6 +36,7 @@ class Settings(BaseSettings):
         "http://localhost:4173",
         "http://127.0.0.1:4173",
         "http://localhost:3000",
+        "https://port-pulse-ai.onrender.com",
     ]
 
     class Config:
