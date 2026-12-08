@@ -1,4 +1,15 @@
+import { buildStaticCsvBlob, staticDemoRequest } from './staticDemoFallback';
+
 const TOKEN_KEY = 'port_pulse_token';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
+export function isStaticDemoMode(): boolean {
+  if (import.meta.env.VITE_STATIC_DEMO === 'true') return true;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io') && !API_BASE) {
+    return true;
+  }
+  return false;
+}
 
 export function getAuthToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -13,6 +24,9 @@ export function setAuthToken(token: string | null) {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (isStaticDemoMode()) {
+    return staticDemoRequest<T>(path, options);
+  }
   const token = getAuthToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -22,7 +36,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
@@ -147,8 +161,11 @@ export const api = {
   getHistorical: (days = 14, portCode = 'ALL') =>
     request<any>(`/api/analytics/historical?days=${days}&port_code=${portCode}`),
   downloadCsvReport: async (portCode = 'ALL') => {
+    if (isStaticDemoMode()) {
+      return buildStaticCsvBlob();
+    }
     const token = getAuthToken();
-    const res = await fetch(`/api/analytics/export/csv?port_code=${encodeURIComponent(portCode)}`, {
+    const res = await fetch(`${API_BASE}/api/analytics/export/csv?port_code=${encodeURIComponent(portCode)}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
     if (!res.ok) throw new Error(`CSV export failed (${res.status})`);

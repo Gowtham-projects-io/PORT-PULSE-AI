@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '../services/api';
+import { api, isStaticDemoMode } from '../services/api';
 import {
   AlertItem,
   Berth,
@@ -99,7 +99,7 @@ export const PortDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // WebSocket AIS real-time/simulated telemetry stream
   useEffect(() => {
-    if (!user || !demoMode) return;
+    if (!user || !demoMode || isStaticDemoMode()) return;
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${protocol}//${window.location.host}/ws/ais`;
     let ws: WebSocket | null = null;
