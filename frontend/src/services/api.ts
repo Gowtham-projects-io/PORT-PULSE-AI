@@ -5,7 +5,11 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 export function isStaticDemoMode(): boolean {
   if (import.meta.env.VITE_STATIC_DEMO === 'true') return true;
-  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io') && !API_BASE) {
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname.endsWith('github.io') || window.location.hostname.endsWith('netlify.app')) &&
+    !API_BASE
+  ) {
     return true;
   }
   return false;
